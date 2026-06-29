@@ -1,0 +1,118 @@
+.history-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--color-border-soft);
+  border-radius: 8px;
+  background: var(--color-surface);
+}
+
+.history-table {
+  width: 100%;
+  min-width: 820px;
+  border-collapse: collapse;
+}
+
+.history-table th,
+.history-table td {
+  border-bottom: 1px solid #eef2f6;
+  padding: 0.85rem;
+  text-align: left;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+
+.history-table th {
+  background: #f8fafc;
+  color: #475569;
+  font-size: 0.78rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.history-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.history-table__main {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.history-table__main strong,
+.history-table__price {
+  color: var(--color-text);
+  font-weight: 900;
+}
+
+.history-table__main span,
+.history-table__muted {
+  color: #64748b;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.history-table__row--canceled td {
+  background: #fff7f7;
+}
+
+@media (max-width: 760px) {
+  .history-table-wrap {
+    overflow: visible;
+    border: 0;
+    background: transparent;
+  }
+
+  .history-table,
+  .history-table thead,
+  .history-table tbody,
+  .history-table tr,
+  .history-table th,
+  .history-table td {
+    display: block;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .history-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .history-table tbody {
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .history-table tr {
+    border: 1px solid var(--color-border-soft);
+    border-radius: 8px;
+    background: var(--color-surface);
+    box-shadow: 0 12px 28px rgb(15 23 42 / 6%);
+  }
+
+  .history-table td {
+    display: grid;
+    grid-template-columns: minmax(7rem, 0.38fr) minmax(0, 1fr);
+    gap: 0.75rem;
+    border-bottom: 1px solid #eef2f6;
+    padding: 0.8rem;
+  }
+
+  .history-table td::before {
+    content: attr(data-label);
+    color: var(--color-muted-soft);
+    font-size: 0.78rem;
+    font-weight: 900;
+    text-transform: uppercase;
+  }
+}
+
+@media (max-width: 440px) {
+  .history-table td {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+}
